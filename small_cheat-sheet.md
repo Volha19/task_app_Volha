@@ -60,3 +60,8 @@ kubectl port-forward -n demo-test pod/demo-web 8081:80
 ```
 
 Оставь эту команду выполняться и открой http://localhost:8081. Остановить port-forward можно сочетанием `Ctrl+C`.
+
+
+  kubectl create secret generic demo-token --from-lite
+ral=GREETING_KEY=demovalue
+secret/demo-token created

@@ -4,7 +4,7 @@ metadata:
   name: tasks-api
 spec:
   containers:
-  - name: tasks-api
+  - name: api
     image: tasks-api:local
     ports:
-    - containerPort: 500
+    - containerPort: 5000
