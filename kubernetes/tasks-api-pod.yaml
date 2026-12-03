@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: tasks-api
+spec:
+  containers:
+  - name: tasks-api
+    image: tasks-api:local
+    ports:
+    - containerPort: 500
