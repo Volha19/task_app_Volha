@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-tasks-api
+  namespace: {{ .Release.Namespace}}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-tasks-api
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-tasks-api
+    spec:
+      containers:
+      - name: api
+        image: {{ .Values.image.repository }}: {{ .Values.image.tag}}
+        ports:
+          - containerPort: {{ .Values.service.port }}
+        resources:
+          requests:
+            cpu: {{ .Values.resources.requests.cpu }}
+            memory: {{ .Values.resources.requests.memory }}
+          limits:
+            cpu: {{ .Values.resources.limits.cpu }}
+            memory: {{ .Values.resources.limits.memory }}
+        envFrom:
+        - configMapRef:
+            name: {{ .Values.secrets.secretKeyRef.apiToken }}
+        env:
+        - name: API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: tasks-api-token
+              key: API_TOKEN
+        livenessProbe:
+          httpGet:
+            path: {{ .Values.livenessProbe.httpGet.path}}
+            port: {{ .Values.service.port }}
+        readinessProbe:
+          httpGet:
+            path: {{ .Values.readiness.httpGet.path}}
+            port: {{ .Values.service.port }}

@@ -3,5 +3,5 @@ kind: ConfigMap
 metadata:
   name: tasks-api
 data:
-  NORMALIZER_URL: "http://title-normalizer:5001"
+  NORMALIZER_URL: "http://title-normalizerr:5001"
   READY_AFTER_SECONDS: "15"
